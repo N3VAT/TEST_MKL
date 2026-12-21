@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Habit — трекер привычек</title>
+
+    <link rel="stylesheet" href="Styles/style.css">
+</head>
+<body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <!-- Меню -->
+    <header class="topbar">
+        <a class="brand" href="#home">
+            <span class="brand-mark">H</span>
+            <span>HABIT</span>
+        </a>
+
+        <nav aria-label="Разделы приложения">
+            <button class="nav-link active" data-page="home">Главная</button>
+            <button class="nav-link" data-page="habits">Привычки</button>
+            <button class="nav-link" data-page="stats">Статистика</button>
+            <button class="nav-link" data-page="awards">Достижения</button>
+        </nav>
+
+        <div class="profile">
+            <span class="online"></span>
+            <span>Мой профиль</span>
+            <div class="avatar">А</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow">МАЛЕНЬКИЕ ДЕЙСТВИЯ — БОЛЬШИЕ РЕЗУЛЬТАТЫ</p>
+                <h1>ЛУЧШАЯ ВЕРСИЯ<br><span>ТЕБЯ — ЭТО ПРИВЫЧКИ</span></h1>
+                <p class="intro">
+                    Формируй полезные привычки, отслеживай прогресс и развивайся каждый день.
+                    Преврати рутину в увлекательную игру.
+                </p>
+                <button class="primary" id="startBtn">Начать сегодня →</button>
+                <p class="small-note">Каждый день — шаг к себе</p>
+            </div>
+
+            <aside class="level-card">
+                <div class="card-heading">ТВОЙ УРОВЕНЬ</div>
+                <div class="level-line">
+                    <strong id="level">1 lvl</strong>
+                    <span><b id="xp">0</b> / <span id="nextXp">100</span> XP</span>
+                </div>
+                <div class="progress-track">
+                    <div id="xpBar"></div>
+                </div>
+                <div class="mascot" aria-hidden="true">
+                    <img src="Image/character-reading.png" alt="">
+                </div>
+                <p class="quote">«Постоянство сегодня — результат завтра»</p>
+            </aside>
+        </section>
+
+        <!-- Привычки на сегодня -->
+        <section class="today-section" id="today">
+            <div class="section-heading">
+                <div>
+                    <h2>Сегодняшние привычки</h2>
+                    <p id="todayLabel" class="muted"></p>
+                </div>
+                <button class="outline-button" id="addHabit">＋ Добавить</button>
+            </div>
+
+            <div class="habit-grid" id="habitGrid"></div>
+        </section>
+
+        <!-- Статистика и достижения -->
+        <section class="dashboard-grid">
+            <article class="panel progress-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Твой прогресс</h3>
+                        <p class="muted">Выполнение за последние 7 дней</p>
+                    </div>
+                    <span class="pill">Эта неделя</span>
+                </div>
+                <div class="chart-wrap">
+                    <div class="completion-box">
+                        <strong id="completion">0%</strong>
+                        <span>за сегодня</span>
+                    </div>
+                    <div class="bars" id="bars"></div>
+                </div>
+            </article>
+
+            <article class="panel streak-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Текущая серия</h3>
+                        <p class="muted">Дни подряд</p>
+                    </div>
+                </div>
+                <div class="streak-number">
+                    <span>🔥</span>
+                    <strong id="streak">0</strong>
+                </div>
+                <p class="streak-note">Продолжай в том же духе!</p>
+            </article>
+
+            <article class="panel awards-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Достижения</h3>
+                        <p class="muted">Твои маленькие победы</p>
+                    </div>
+                    <button class="pill link-pill" data-page="awards">Все</button>
+                </div>
+                <div class="badge-row" id="badgeRow"></div>
+            </article>
+        </section>
+
+        <!-- Вкладки меню -->
+        <section class="page-panel hidden" id="pagePanel"></section>
+        <footer>HABIT <span>•</span> Маленький шаг — большое изменение</footer>
+    </main>
+
+    <!-- Добавление привычки -->
+    <dialog id="habitDialog" aria-labelledby="dialogTitle">
+        <form method="dialog" id="habitForm">
+            <button class="close" type="button" id="closeDialog" aria-label="Закрыть">×</button>
+            <p class="eyebrow">НОВАЯ ЦЕЛЬ</p>
+            <h2 id="dialogTitle">Добавь привычку</h2>
+
+            <label for="habitName">Название</label>
+            <input id="habitName" maxlength="40" placeholder="Например, прогулка 20 минут" required>
+
+            <label for="habitCategory">Категория</label>
+            <select id="habitCategory">
+                <option>Здоровье</option>
+                <option>Спорт</option>
+                <option>Учёба</option>
+                <option>Саморазвитие</option>
+                <option>Хобби</option>
+                <option>Сон</option>
+            </select>
+
+            <button class="primary form-button" type="submit">Добавить</button>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="Scripts/app.js"></script>
+</body>
+</html>
