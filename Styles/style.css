@@ -197,6 +197,7 @@ main {
   border: 0;
   background: var(--accent-color);
   color: #171421;
+  transition: background-color 0.3s;
 }
 
 .primary:hover {
